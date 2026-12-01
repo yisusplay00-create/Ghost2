@@ -24,8 +24,7 @@ namespace Ghost
         }
         void OnGhost(CommandArgs args)
         {
-            int i = Projectile.NewProjectile(new Terraria.DataStructures.EntitySource_Misc("Ghost"), args.Player.LastNetPosition.X, args.Player.LastNetPosition.Y, 0f, 0f, 0, 0, 0f, 16, 0f, 0f);
-            NetMessage.SendData((int)PacketTypes.ProjectileNew, -1, -1, null, i);
+            int i = Projectile.NewProjectile(Projectile.GetNoneSource(), args.Player.LastNetPosition.X, args.Player.LastNetPosition.Y, 0f, 0f, 0, 0, 0f, 16, 0f, 0f);
             args.TPlayer.active = !args.TPlayer.active;
             NetMessage.SendData((int)PacketTypes.PlayerActive, -1, args.Player.Index, null, args.Player.Index, args.TPlayer.active.GetHashCode());
 
