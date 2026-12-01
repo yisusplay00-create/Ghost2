@@ -22,6 +22,8 @@ namespace Ghost
         private readonly HashSet<int> ghostOnJoin = new HashSet<int>();
         // Cuenta atrás (en frames, 60 = 1 segundo) para activar el ghost tras el spawn
         private readonly Dictionary<int, int> countdown = new Dictionary<int, int>();
+        // Contador de frames para enviar el mapa a los ghosts
+        private int tick = 0;
 
         public Ghost(Main game) : base(game) { }
 
@@ -79,9 +81,22 @@ namespace Ghost
                 countdown[e.Player.Index] = 120;
         }
 
-        // Cada frame: avanza las cuentas atrás y activa el ghost cuando llegan a 0
+        // Cada frame: cuentas atrás del ghost al entrar, y envío del mapa a los ghosts
         void OnUpdate(EventArgs args)
         {
+            // Mientras estás en ghost el servidor no te manda el mapa, así que lo enviamos nosotros
+            tick++;
+            if (tick >= 30)
+            {
+                tick = 0;
+                foreach (int idx in ghosted)
+                {
+                    TSPlayer g = TShock.Players[idx];
+                    if (g != null)
+                        NetMessage.CheckSections(idx, g.LastNetPosition);
+                }
+            }
+
             if (countdown.Count == 0) return;
             foreach (int idx in new List<int>(countdown.Keys))
             {
