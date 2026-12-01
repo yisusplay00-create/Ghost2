@@ -93,7 +93,7 @@ namespace Ghost
                 {
                     TSPlayer g = TShock.Players[idx];
                     if (g != null)
-                        NetMessage.CheckSections(idx, g.LastNetPosition);
+                        RemoteClient.CheckSection(idx, g.LastNetPosition);
                 }
             }
 
